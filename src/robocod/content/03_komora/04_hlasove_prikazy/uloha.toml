@@ -1,0 +1,107 @@
+nazev = "Hlasové příkazy"
+pribeh = '''
+Ve skafandru se špatně mačkají tlačítka, a tak posádka ovládá komoru hlasem. Palubní počítač přepíše, co řeknou, na text – a ty rozhodneš, co komora udělá.
+'''
+zadani = '''
+Když jednu proměnnou porovnáváš s mnoha možnými hodnotami, je přehlednější `match` („porovnej“):
+
+```
+match prikaz_posadky:
+    case "otevrit":
+        print("...")
+    case "zavrit":
+        print("...")
+    case _:
+        print("...")
+```
+
+`case _` znamená „cokoli jiného“ – podobně jako `else`.
+
+Texty se porovnávají přesně: `"Otevrit"` není totéž co `"otevrit"`.
+
+**Úkol:** Zpracuj příkazy:
+
+- `otevrit` → `Otevírám dveře komory.`
+- `zavrit` → `Zavírám dveře komory.`
+- `stav` → `Komora je připravena.`
+- cokoli jiného → `Neznámý příkaz.`
+'''
+napovedy = [
+    "Začni řádkem `match prikaz_posadky:` a pod něj odsazeně napiš jeden `case` pro každý příkaz.",
+    "Každý `case` končí dvojtečkou a jeho `print()` je odsazený ještě o další 4 mezery. Na konec patří `case _:`.",
+    '''
+```
+match prikaz_posadky:
+    case "otevrit":
+        print("Otevírám dveře komory.")
+    case "zavrit":
+        print("Zavírám dveře komory.")
+    case "stav":
+        print("Komora je připravena.")
+    case _:
+        print("Neznámý příkaz.")
+```''',
+]
+kodex = ["match", "metody_textu"]
+
+[[testy]]
+vstupy = ["otevrit"]
+vystup = '''
+Příkaz? otevrit
+Otevírám dveře komory.
+'''
+
+[[testy]]
+vstupy = ["zavrit"]
+vystup = '''
+Příkaz? zavrit
+Zavírám dveře komory.
+'''
+
+[[testy]]
+vstupy = ["stav"]
+vystup = '''
+Příkaz? stav
+Komora je připravena.
+'''
+
+[[testy]]
+vstupy = ["letet"]
+vystup = '''
+Příkaz? letet
+Neznámý příkaz.
+'''
+
+[pozadavky]
+pouzij = ["match", "case"]
+
+[bonus]
+popis = '''
+Posádka ve skafandru občas křičí: `OTEVRIT`, `Stav`… Ať příkazy fungují bez ohledu na velká a malá písmena.
+
+Text převedeš na malá písmena **metodou** `.lower()` – to je funkce, která patří k textu a píše se za tečku: `prikaz_posadky.lower()`.
+'''
+
+[[bonus.testy]]
+vstupy = ["OTEVRIT"]
+vystup = '''
+Příkaz? OTEVRIT
+Otevírám dveře komory.
+'''
+
+[[bonus.testy]]
+vstupy = ["Stav"]
+vystup = '''
+Příkaz? Stav
+Komora je připravena.
+'''
+
+[[bonus.testy]]
+vstupy = ["zavrit"]
+vystup = '''
+Příkaz? zavrit
+Zavírám dveře komory.
+'''
+
+[bonus.pozadavky]
+pouzij = ["lower"]

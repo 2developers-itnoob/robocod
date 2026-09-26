@@ -1,0 +1,5 @@
+nazev = "Jádro robota"
+pripravujeme = true
+popis = """
+Nejhlubší část lodi – a tvého vlastního kódu. Třídy a objekty.
+"""

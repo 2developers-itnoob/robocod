@@ -1,0 +1,43 @@
+nazev = "Falešný poplach"
+pribeh = '''
+Diagnostika hlásí stav lodi. Jeden senzor je ale po nárazu rozbitý a hlásí požár, který neexistuje. Posádka z toho má strach.
+'''
+zadani = '''
+Znak `#` udělá z řádku **komentář** a Python ho přeskočí. Tak jde řádek „vypnout“ bez mazání.
+
+1. Najdi řádek s falešným poplachem a vypni ho: napiš na jeho začátek `#`. Nemaž ho – technici ho později opraví.
+2. Na konec hlášení přidej řádek `Kyslík: v pořádku`.
+
+Výpis má vypadat takhle:
+
+```vystup
+Diagnostika lodi Orion
+Motory: v pořádku
+Kyslík: v pořádku
+```
+'''
+napovedy = [
+    "Komentář začíná znakem `#`. Všechno za ním až do konce řádku Python přeskočí.",
+    "Klikni do řádku s `POPLACH` a stiskni **Ctrl+K** – editor ho vypne komentářem za tebe.",
+    '''Vypnutý řádek vypadá takhle: `# print("POPLACH! Na palubě hoří!")`. Nový řádek pak je `print("Kyslík: v pořádku")`.''',
+]
+kodex = ["komentar"]
+
+[[testy]]
+vystup = '''
+Diagnostika lodi Orion
+Motory: v pořádku
+Kyslík: v pořádku
+'''
+
+[pozadavky]
+pouzij = ["komentar"]
+musi_obsahovat_text = ["POPLACH"]
+
+[bonus]
+popis = '''
+Dobrý technik nechává vzkazy. Napiš nad vypnutý řádek ještě jeden komentář, proč je vypnutý – třeba `# senzor požáru je rozbitý`.
+'''
+
+[bonus.pozadavky]
+min_komentaru = 2

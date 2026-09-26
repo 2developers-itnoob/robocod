@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robocod"
+version = "0.1.0"
+description = "Hra, která učí programovat v Pythonu: oprav vesmírnou loď vlastním kódem."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-CONTENT"]
+requires-python = ">=3.11"
+dependencies = ["PySide6-Essentials>=6.5"]
+keywords = ["python", "výuka", "programování", "hra", "education", "game"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Natural Language :: Czech",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Games/Entertainment :: Puzzle Games",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.gui-scripts]
+robocod = "robocod.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+robocod = ["content/**/*.toml", "content/**/*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120

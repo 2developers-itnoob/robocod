@@ -1,0 +1,92 @@
+nazev = "Kontrola kyslíku"
+pribeh = '''
+Venku je potřeba opravit anténu. Než komora otevře dveře, musí zkontrolovat kyslík ve skafandru. Pod 20 % je výstup do vesmíru nebezpečný.
+'''
+zadani = '''
+Podmínka `if` provede odsazené řádky jen tehdy, když platí. `else` („jinak“) se provede, když neplatí:
+
+```
+if hladina_kysliku >= 20:
+    print("Tohle se vypíše, když podmínka platí.")
+else:
+    print("Tohle se vypíše, když neplatí.")
+```
+
+Za podmínkou je vždy **dvojtečka** `:` a řádky pod ní jsou **odsazené** o 4 mezery (klávesa Tab).
+
+Porovnávat můžeš: `>` větší, `<` menší, `>=` větší nebo rovno, `<=` menší nebo rovno, `==` rovná se, `!=` nerovná se.
+
+**Úkol:** Když je kyslíku aspoň 20 %, vypiš `Kyslík v pořádku, otevírám dveře.` Jinak vypiš `Málo kyslíku! Dveře zůstávají zavřené.`
+'''
+napovedy = [
+    "„Aspoň 20“ znamená 20 nebo víc. To je v Pythonu `>= 20`.",
+    "Nezapomeň na dvojtečku za podmínkou i za `else` a odsazení řádků pod nimi.",
+    '''
+```
+if hladina_kysliku >= 20:
+    print("Kyslík v pořádku, otevírám dveře.")
+else:
+    print("Málo kyslíku! Dveře zůstávají zavřené.")
+```''',
+]
+kodex = ["if_else", "porovnani"]
+
+[[testy]]
+vstupy = ["21"]
+vystup = '''
+Kyslík ve skafandru (%)? 21
+Kyslík v pořádku, otevírám dveře.
+'''
+
+[[testy]]
+vstupy = ["20"]
+vystup = '''
+Kyslík ve skafandru (%)? 20
+Kyslík v pořádku, otevírám dveře.
+'''
+
+[[testy]]
+vstupy = ["12"]
+vystup = '''
+Kyslík ve skafandru (%)? 12
+Málo kyslíku! Dveře zůstávají zavřené.
+'''
+
+[[testy]]
+vstupy = ["0"]
+vystup = '''
+Kyslík ve skafandru (%)? 0
+Málo kyslíku! Dveře zůstávají zavřené.
+'''
+
+[pozadavky]
+pouzij = ["if", "else"]
+
+[bonus]
+popis = '''
+Když kyslíku stačí, ale je ho méně než 40 %, přidej pod zprávu o otevření ještě varování `Pozor, kyslíku je méně než 40 %.`
+
+Podmínku jde vložit do jiné podmínky – stačí ji odsadit o další 4 mezery.
+'''
+
+[[bonus.testy]]
+vstupy = ["21"]
+vystup = '''
+Kyslík ve skafandru (%)? 21
+Kyslík v pořádku, otevírám dveře.
+Pozor, kyslíku je méně než 40 %.
+'''
+
+[[bonus.testy]]
+vstupy = ["40"]
+vystup = '''
+Kyslík ve skafandru (%)? 40
+Kyslík v pořádku, otevírám dveře.
+'''
+
+[[bonus.testy]]
+vstupy = ["12"]
+vystup = '''
+Kyslík ve skafandru (%)? 12
+Málo kyslíku! Dveře zůstávají zavřené.
+'''

@@ -1,0 +1,55 @@
+nazev = "Hmotnost nákladu"
+pribeh = '''
+Než nastartujeme motory, musím znát hmotnost nákladu. V nákladovém prostoru jsou 3 kontejnery se zásobami, každý váží 250 kg. K tomu náhradní motor, který váží 400 kg.
+'''
+zadani = '''
+Python počítá jako kalkulačka: `+` sčítání, `-` odčítání, `*` násobení, `/` dělení. Násobení má přednost před sčítáním, stejně jako v matematice.
+
+S čísly v proměnných se počítá úplně stejně jako s čísly samotnými:
+
+```
+hmotnost_dvou_kontejneru = 2 * hmotnost_kontejneru
+```
+
+**Úkol:** Do proměnné `celkova_hmotnost_nakladu` spočítej hmotnost všeho nákladu. Použij proměnné, které už v kódu jsou – palubní počítač program vyzkouší i s jiným nákladem.
+
+```vystup
+Celková hmotnost nákladu: 1150 kg
+```
+'''
+napovedy = [
+    "Hmotnost všech kontejnerů je počet kontejnerů krát hmotnost jednoho. K tomu přičti motor.",
+    "Napiš výpočet místo nuly za `celkova_hmotnost_nakladu =`. Používej jména proměnných, ne čísla.",
+    '''`celkova_hmotnost_nakladu = pocet_kontejneru * hmotnost_kontejneru + hmotnost_nahradniho_motoru`''',
+]
+kodex = ["pocitani"]
+
+[[testy]]
+vystup = "Celková hmotnost nákladu: 1150 kg"
+promenne = { celkova_hmotnost_nakladu = 1150 }
+
+[[testy]]
+nastav = { pocet_kontejneru = 5, hmotnost_kontejneru = 100, hmotnost_nahradniho_motoru = 320 }
+vystup = "Celková hmotnost nákladu: 820 kg"
+
+[pozadavky]
+pouzij = ["*", "+"]
+
+[bonus]
+popis = '''
+Na palubě je ještě robot RC-7 a ten váží 85 kg. Vytvoř proměnnou `hmotnost_robota = 85` a přičti ji do celkové hmotnosti.
+
+```vystup
+Celková hmotnost nákladu: 1235 kg
+```
+'''
+
+[[bonus.testy]]
+vystup = "Celková hmotnost nákladu: 1235 kg"
+
+[[bonus.testy]]
+nastav = { pocet_kontejneru = 5, hmotnost_kontejneru = 100, hmotnost_nahradniho_motoru = 320 }
+vystup = "Celková hmotnost nákladu: 905 kg"
+
+[bonus.pozadavky]
+pouzij = ["hmotnost_robota"]

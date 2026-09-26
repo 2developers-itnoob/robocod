@@ -1,0 +1,111 @@
+nazev = "Tlak v komoře"
+pribeh = '''
+Komora musí mít správný tlak, jinak by se dveře nedaly bezpečně otevřít. Jsou tři možnosti: podtlak, tlak v normě, nebo přetlak.
+'''
+zadani = '''
+Když potřebuješ víc než dvě možnosti, použij `elif` – zkratku „else if“, tedy „jinak, pokud“:
+
+```
+if tlak_v_komore < 90:
+    ...
+elif tlak_v_komore > 110:
+    ...
+else:
+    ...
+```
+
+Python zkouší podmínky **shora dolů** a provede **jen první**, která platí. Zbytek přeskočí.
+
+**Úkol:** Tlak se měří v kilopascalech (kPa).
+
+- pod 90 kPa vypiš `Podtlak! Napouštím vzduch.`
+- nad 110 kPa vypiš `Přetlak! Vypouštím vzduch.`
+- jinak vypiš `Tlak v normě.`
+'''
+napovedy = [
+    "Budeš potřebovat `if`, jeden `elif` a `else`. Každý má svou dvojtečku a odsazený `print()`.",
+    "Pozor na hranice: 90 i 110 jsou ještě v normě. „Pod 90“ je `< 90`, „nad 110“ je `> 110`.",
+    '''
+```
+if tlak_v_komore < 90:
+    print("Podtlak! Napouštím vzduch.")
+elif tlak_v_komore > 110:
+    print("Přetlak! Vypouštím vzduch.")
+else:
+    print("Tlak v normě.")
+```''',
+]
+kodex = ["elif"]
+
+[[testy]]
+vstupy = ["50"]
+vystup = '''
+Tlak v komoře (kPa)? 50
+Podtlak! Napouštím vzduch.
+'''
+
+[[testy]]
+vstupy = ["89"]
+vystup = '''
+Tlak v komoře (kPa)? 89
+Podtlak! Napouštím vzduch.
+'''
+
+[[testy]]
+vstupy = ["90"]
+vystup = '''
+Tlak v komoře (kPa)? 90
+Tlak v normě.
+'''
+
+[[testy]]
+vstupy = ["110"]
+vystup = '''
+Tlak v komoře (kPa)? 110
+Tlak v normě.
+'''
+
+[[testy]]
+vstupy = ["111"]
+vystup = '''
+Tlak v komoře (kPa)? 111
+Přetlak! Vypouštím vzduch.
+'''
+
+[pozadavky]
+pouzij = ["if", "elif", "else"]
+
+[bonus]
+popis = '''
+Pod 30 kPa je to vážné – komora někde netěsní. V tom případě vypiš jen `NEBEZPEČÍ! Komora netěsní!` místo zprávy o podtlaku.
+
+Pozor na pořadí podmínek: Python provede jen první, která platí.
+'''
+
+[[bonus.testy]]
+vstupy = ["20"]
+vystup = '''
+Tlak v komoře (kPa)? 20
+NEBEZPEČÍ! Komora netěsní!
+'''
+
+[[bonus.testy]]
+vstupy = ["30"]
+vystup = '''
+Tlak v komoře (kPa)? 30
+Podtlak! Napouštím vzduch.
+'''
+
+[[bonus.testy]]
+vstupy = ["100"]
+vystup = '''
+Tlak v komoře (kPa)? 100
+Tlak v normě.
+'''
+
+[[bonus.testy]]
+vstupy = ["150"]
+vystup = '''
+Tlak v komoře (kPa)? 150
+Přetlak! Vypouštím vzduch.
+'''

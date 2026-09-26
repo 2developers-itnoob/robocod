@@ -1,0 +1,40 @@
+nazev = "První signál"
+pribeh = '''
+*Systémy se probouzejí…*
+
+Ahoj, robote RC-7. Jsem ORA, palubní počítač lodi Orion. Po nárazu meteoritu jsem ztratila hlas – umím jen spouštět kód v Pythonu. Dej posádce vědět, že jsi v provozu.
+'''
+zadani = '''
+Příkaz `print()` vypíše na obrazovku to, co mu dáš do závorky. Text musí být v uvozovkách.
+
+Vypiš přesně tuhle zprávu:
+
+```vystup
+Robot RC-7 je v provozu.
+```
+
+Pak klikni na **Spustit** (nebo stiskni Ctrl+Enter).
+'''
+napovedy = [
+    "Stačí změnit text mezi uvozovkami. Zbytek řádku nech, jak je.",
+    "Počítač porovnává text přesně: pozor na velké R, pomlčku v `RC-7` a tečku na konci.",
+    '''Celé řešení je jeden řádek: `print("Robot RC-7 je v provozu.")`''',
+]
+kodex = ["jmena", "print", "text"]
+
+[[testy]]
+vystup = "Robot RC-7 je v provozu."
+
+[pozadavky]
+pouzij = ["print"]
+
+[bonus]
+popis = '''
+Pošli ještě druhou zprávu: `Hledám posádku.` Každý `print()` píše na vlastní řádek, takže stačí přidat další.
+'''
+
+[[bonus.testy]]
+vystup = '''
+Robot RC-7 je v provozu.
+Hledám posádku.
+'''

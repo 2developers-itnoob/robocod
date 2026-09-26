@@ -1,0 +1,78 @@
+nazev = "Tankování"
+pribeh = '''
+Doplňujeme palivo. Posádka zadá, kolik barelů nakládá, a každý barel má 10 litrů. Jenže program, který to má spočítat, padá s chybou!
+'''
+zadani = '''
+`input()` vrací **vždycky text** – i když posádka napíše číslo. Text `"3"` a číslo `3` jsou pro Python dvě různé věci. S textem se nepočítá: `"3" * 10` dokonce udělá `"3333333333"`!
+
+Text převedeš na celé číslo funkcí `int()`:
+
+```
+pocet_barelu = int(input("Kolik barelů nakládáme? "))
+```
+
+**Úkol:** Spusť program, přečti si chybu a oprav ho.
+
+```vystup
+Kolik barelů nakládáme? 3
+Po naložení bude v nádrži 70 litrů.
+```
+'''
+napovedy = [
+    "Chyba vzniká na řádku, kde se sčítá. V `pocet_barelu` je text, ne číslo.",
+    "Odpověď z `input()` stačí „zabalit“ do `int(…)`, ještě než ji uložíš do proměnné.",
+    '''Oprav třetí řádek: `pocet_barelu = int(input("Kolik barelů nakládáme? "))`''',
+]
+kodex = ["prevod_int"]
+
+[[testy]]
+vstupy = ["3"]
+vystup = '''
+Kolik barelů nakládáme? 3
+Po naložení bude v nádrži 70 litrů.
+'''
+
+[[testy]]
+vstupy = ["12"]
+vystup = '''
+Kolik barelů nakládáme? 12
+Po naložení bude v nádrži 160 litrů.
+'''
+
+[[testy]]
+vstupy = ["5"]
+nastav = { palivo_v_nadrzi = 0 }
+vystup = '''
+Kolik barelů nakládáme? 5
+Po naložení bude v nádrži 50 litrů.
+'''
+
+[pozadavky]
+pouzij = ["int"]
+
+[bonus]
+popis = '''
+Kapitán chce vědět i to, kolik litrů přibylo. Vypiš to mezi otázku a výsledek:
+
+```vystup
+Kolik barelů nakládáme? 3
+Přibylo 30 litrů.
+Po naložení bude v nádrži 70 litrů.
+```
+'''
+
+[[bonus.testy]]
+vstupy = ["3"]
+vystup = '''
+Kolik barelů nakládáme? 3
+Přibylo 30 litrů.
+Po naložení bude v nádrži 70 litrů.
+'''
+
+[[bonus.testy]]
+vstupy = ["12"]
+vystup = '''
+Kolik barelů nakládáme? 12
+Přibylo 120 litrů.
+Po naložení bude v nádrži 160 litrů.
+'''

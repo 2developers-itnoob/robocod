@@ -1,0 +1,72 @@
+nazev = "Nový člen posádky"
+pribeh = '''
+Na můstek přišel někdo z posádky. Zatím nevím, kdo to je – zeptej se na jméno a pozdrav.
+'''
+zadani = '''
+Funkce `input()` zobrazí otázku a počká na odpověď. Odpověď vrátí – a ty si ji uložíš do proměnné:
+
+```
+jmeno_clena_posadky = input("Jak se jmenuješ? ")
+```
+
+Za posádku ve hře odpovídá palubní počítač. Odpovědi, se kterými program spouštíš, najdeš v políčku **Odpovědi** pod editorem a můžeš je měnit.
+
+**Úkol:** Zeptej se na jméno a pozdrav. Když posádka odpoví `Jana`, výpis bude:
+
+```vystup
+Jak se jmenuješ? Jana
+Vítej na palubě, Jana!
+```
+
+(`Jana` na prvním řádku je odpověď – tu vypíše sám `input()`.)
+'''
+napovedy = [
+    "Otázku polož pomocí `input()` a odpověď ulož do proměnné `jmeno_clena_posadky` – přesně jako v ukázce.",
+    '''Pozdrav vypiš f-stringem, do kterého vložíš jméno: `f"Vítej na palubě, {…}!"`. Pozor na mezeru za otazníkem v otázce.''',
+    '''Řešení má dva řádky: `jmeno_clena_posadky = input("Jak se jmenuješ? ")` a `print(f"Vítej na palubě, {jmeno_clena_posadky}!")`''',
+]
+kodex = ["input"]
+
+[[testy]]
+vstupy = ["Jana"]
+vystup = '''
+Jak se jmenuješ? Jana
+Vítej na palubě, Jana!
+'''
+
+[[testy]]
+vstupy = ["Karel"]
+vystup = '''
+Jak se jmenuješ? Karel
+Vítej na palubě, Karel!
+'''
+
+[pozadavky]
+pouzij = ["input"]
+
+[bonus]
+popis = '''
+Zeptej se i na práci, kterou bude na lodi dělat, a přidej ji do pozdravu:
+
+```vystup
+Jak se jmenuješ? Jana
+Na čem budeš na lodi pracovat? navigace
+Vítej na palubě, Jana! Tvoje práce: navigace
+```
+'''
+
+[[bonus.testy]]
+vstupy = ["Jana", "navigace"]
+vystup = '''
+Jak se jmenuješ? Jana
+Na čem budeš na lodi pracovat? navigace
+Vítej na palubě, Jana! Tvoje práce: navigace
+'''
+
+[[bonus.testy]]
+vstupy = ["Karel", "opravy motorů"]
+vystup = '''
+Jak se jmenuješ? Karel
+Na čem budeš na lodi pracovat? opravy motorů
+Vítej na palubě, Karel! Tvoje práce: opravy motorů
+'''

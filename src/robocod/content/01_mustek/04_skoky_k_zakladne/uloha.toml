@@ -1,0 +1,51 @@
+nazev = "Skoky k základně"
+pribeh = '''
+Středisko poslalo nový kurz. K základně poletíme po skocích a každý skok zkrátí vzdálenost o 300 km. Posádka chce po každém skoku vědět, kolik zbývá.
+'''
+zadani = '''
+Do proměnné můžeš kdykoli uložit novou hodnotu. Znak `=` neznamená „rovná se“ jako v matematice, ale **„ulož do“**:
+
+```
+vzdalenost_k_zakladne = vzdalenost_k_zakladne - 300
+```
+
+Čti to zprava doleva: vezmi, co je v krabičce `vzdalenost_k_zakladne`, odečti 300 a výsledek ulož zpátky do stejné krabičky.
+
+**Úkol:** Proveď dva skoky a po každém vypiš, kolik zbývá. Čísla 900 a 600 do kódu nepiš – ať je spočítá Python. Palubní počítač program vyzkouší i s jinou počáteční vzdáleností.
+
+```vystup
+Do základny zbývá: 1200 km
+Do základny zbývá: 900 km
+Do základny zbývá: 600 km
+```
+'''
+napovedy = [
+    "Jeden skok jsou dva řádky: nejdřív zmenši vzdálenost o 300, pak ji vypiš stejně jako na začátku.",
+    "Výpis můžeš zkopírovat z prvního `print()` – vypisuje pořád stejnou proměnnou, jen v ní bude pokaždé jiná hodnota.",
+    '''Jeden skok: `vzdalenost_k_zakladne = vzdalenost_k_zakladne - 300` a pod něj `print("Do základny zbývá:", vzdalenost_k_zakladne, "km")`. Pak totéž ještě jednou.''',
+]
+kodex = ["prirazeni"]
+
+[[testy]]
+vystup = '''
+Do základny zbývá: 1200 km
+Do základny zbývá: 900 km
+Do základny zbývá: 600 km
+'''
+promenne = { vzdalenost_k_zakladne = 600 }
+
+[[testy]]
+nastav = { vzdalenost_k_zakladne = 2000 }
+vystup = '''
+Do základny zbývá: 2000 km
+Do základny zbývá: 1700 km
+Do základny zbývá: 1400 km
+'''
+
+[bonus]
+popis = '''
+Programátoři jsou líní psát. Místo `vzdalenost_k_zakladne = vzdalenost_k_zakladne - 300` jde napsat zkráceně `vzdalenost_k_zakladne -= 300` – znamená to totéž. Použij zkrácený zápis.
+'''
+
+[bonus.pozadavky]
+pouzij = ["-="]

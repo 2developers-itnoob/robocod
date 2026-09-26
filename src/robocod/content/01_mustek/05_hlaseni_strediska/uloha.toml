@@ -1,0 +1,61 @@
+nazev = "Hlášení pro středisko"
+pribeh = '''
+Středisko chce jedno souhrnné hlášení v jedné větě. Skládat větu z kousků oddělených čárkami je ale pracné a snadno se v tom udělá chyba.
+'''
+zadani = '''
+**f-string** je text s písmenem `f` před uvozovkami. Do složených závorek `{}` napíšeš jméno proměnné a Python na to místo vloží, co v ní je:
+
+```
+jmeno_lode = "Orion"
+print(f"Loď {jmeno_lode} je připravena.")
+```
+
+vypíše `Loď Orion je připravena.`
+
+**Úkol:** Vypiš jedním f-stringem hlášení:
+
+```vystup
+Loď Orion letí na Mars, paliva zbývá 75 %.
+```
+
+Hodnoty vezmi z proměnných – palubní počítač program vyzkouší i s jinou lodí a jiným cílem.
+'''
+napovedy = [
+    "Začni tím, že před uvozovky v `print()` napíšeš písmeno `f`.",
+    "Všude, kde má být hodnota z proměnné, napiš do textu jméno proměnné ve složených závorkách, třeba `{cil_cesty}`.",
+    '''Řešení: `print(f"Loď {jmeno_lode} letí na {cil_cesty}, paliva zbývá {zbyvajici_palivo_v_procentech} %.")`''',
+]
+kodex = ["f_string"]
+
+[[testy]]
+vystup = "Loď Orion letí na Mars, paliva zbývá 75 %."
+
+[[testy]]
+nastav = { jmeno_lode = "Vega", cil_cesty = "Jupiter", zbyvajici_palivo_v_procentech = 40 }
+vystup = "Loď Vega letí na Jupiter, paliva zbývá 40 %."
+
+[pozadavky]
+pouzij = ["f-string"]
+
+[bonus]
+popis = '''
+Do složených závorek jde napsat i výpočet. Přidej druhý řádek hlášení, který vypíše, kolik procent paliva už loď spotřebovala – spočítej to přímo v závorkách: `{100 - zbyvajici_palivo_v_procentech}`.
+
+```vystup
+Loď Orion letí na Mars, paliva zbývá 75 %.
+Spotřebováno: 25 %
+```
+'''
+
+[[bonus.testy]]
+vystup = '''
+Loď Orion letí na Mars, paliva zbývá 75 %.
+Spotřebováno: 25 %
+'''
+
+[[bonus.testy]]
+nastav = { zbyvajici_palivo_v_procentech = 40 }
+vystup = '''
+Loď Orion letí na Mars, paliva zbývá 40 %.
+Spotřebováno: 60 %
+'''

@@ -1,0 +1,66 @@
+nazev = "Výdrž motorů"
+pribeh = '''
+Motory běží! V nádrži je 900 litrů paliva a motory spálí 120 litrů za hodinu. Kapitán chce vědět, kolik **celých** hodin vydržíme letět a kolik paliva pak zbyde.
+'''
+zadani = '''
+Obyčejné dělení `/` dává desetinné číslo: `900 / 120` je `7.5`. Pro celé hodiny se hodí dva další operátory:
+
+- `//` **celočíselné dělení** – kolikrát se to celé vejde: `900 // 120` je `7`
+- `%` **zbytek po dělení** – co zbyde: `900 % 120` je `60`
+
+**Úkol:** Spočítej obě hodnoty do proměnných `celych_hodin_letu` a `zbytek_paliva`:
+
+```vystup
+Celých hodin letu: 7
+Zbytek paliva v nádrži: 60 l
+```
+'''
+napovedy = [
+    "Kolikrát se spotřeba za hodinu celá vejde do paliva v nádrži? To je práce pro `//`.",
+    "Zbytek paliva spočítá `%` ze stejných dvou čísel.",
+    '''`celych_hodin_letu = palivo_v_nadrzi // spotreba_za_hodinu` a `zbytek_paliva = palivo_v_nadrzi % spotreba_za_hodinu`''',
+]
+kodex = ["deleni_celociselne"]
+
+[[testy]]
+vystup = '''
+Celých hodin letu: 7
+Zbytek paliva v nádrži: 60 l
+'''
+promenne = { celych_hodin_letu = 7, zbytek_paliva = 60 }
+
+[[testy]]
+nastav = { palivo_v_nadrzi = 1000, spotreba_za_hodinu = 300 }
+vystup = '''
+Celých hodin letu: 3
+Zbytek paliva v nádrži: 100 l
+'''
+
+[pozadavky]
+pouzij = ["//", "%"]
+
+[bonus]
+popis = '''
+Kapitán chce vědět i počet celých **minut** letu navíc, na které zbytek paliva stačí. Za minutu motory spálí `spotreba_za_hodinu // 60` litrů. Přidej třetí řádek:
+
+```vystup
+Celých hodin letu: 7
+Zbytek paliva v nádrži: 60 l
+Se zbytkem poletíme ještě 30 minut.
+```
+'''
+
+[[bonus.testy]]
+vystup = '''
+Celých hodin letu: 7
+Zbytek paliva v nádrži: 60 l
+Se zbytkem poletíme ještě 30 minut.
+'''
+
+[[bonus.testy]]
+nastav = { palivo_v_nadrzi = 1000, spotreba_za_hodinu = 300 }
+vystup = '''
+Celých hodin letu: 3
+Zbytek paliva v nádrži: 100 l
+Se zbytkem poletíme ještě 20 minut.
+'''

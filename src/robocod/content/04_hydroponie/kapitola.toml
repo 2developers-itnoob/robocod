@@ -1,0 +1,5 @@
+nazev = "Hydroponická zahrada"
+pripravujeme = true
+popis = """
+Rostliny, které vyrábějí kyslík, potřebují zalévat jednu po druhé. Cykly for a while a seznamy.
+"""

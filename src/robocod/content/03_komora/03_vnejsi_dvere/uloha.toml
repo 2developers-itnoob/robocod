@@ -1,0 +1,111 @@
+nazev = "Vnější dveře"
+pribeh = '''
+Teď to hlavní: dveře ven se smí otevřít, jen když platí dvě věci naráz – tlak v komoře je v normě **a** ve skafandru je dost kyslíku.
+'''
+zadani = '''
+Podmínky spojuješ slovy:
+
+- `and` – platí, když platí **obě** části
+- `or` – platí, když platí **aspoň jedna** část
+- `not` – obrátí pravdu na nepravdu
+
+```
+if tlak_v_komore >= 90 and tlak_v_komore <= 110:
+```
+
+Rozsah jde v Pythonu zapsat i kratčeji: `90 <= tlak_v_komore <= 110`.
+
+**Úkol:** Vypiš `Otevírám vnější dveře.`, jen když je tlak od 90 do 110 kPa (včetně) **a** kyslík je aspoň 20 %. Jinak vypiš `Dveře zůstávají zavřené.`
+'''
+napovedy = [
+    "Obě kontroly patří do jedné podmínky `if`, spojené slovem `and`.",
+    "Tlak zkontroluj zápisem `90 <= tlak_v_komore <= 110`, kyslík pomocí `>= 20`.",
+    '''
+```
+if 90 <= tlak_v_komore <= 110 and hladina_kysliku >= 20:
+    print("Otevírám vnější dveře.")
+else:
+    print("Dveře zůstávají zavřené.")
+```''',
+]
+kodex = ["and_or_not"]
+
+[[testy]]
+vstupy = ["100", "50"]
+vystup = '''
+Tlak v komoře (kPa)? 100
+Kyslík ve skafandru (%)? 50
+Otevírám vnější dveře.
+'''
+
+[[testy]]
+vstupy = ["100", "19"]
+vystup = '''
+Tlak v komoře (kPa)? 100
+Kyslík ve skafandru (%)? 19
+Dveře zůstávají zavřené.
+'''
+
+[[testy]]
+vstupy = ["80", "50"]
+vystup = '''
+Tlak v komoře (kPa)? 80
+Kyslík ve skafandru (%)? 50
+Dveře zůstávají zavřené.
+'''
+
+[[testy]]
+vstupy = ["90", "20"]
+vystup = '''
+Tlak v komoře (kPa)? 90
+Kyslík ve skafandru (%)? 20
+Otevírám vnější dveře.
+'''
+
+[[testy]]
+vstupy = ["111", "90"]
+vystup = '''
+Tlak v komoře (kPa)? 111
+Kyslík ve skafandru (%)? 90
+Dveře zůstávají zavřené.
+'''
+
+[pozadavky]
+pouzij = ["and"]
+
+[bonus]
+popis = '''
+Kapitán potřebuje nouzové otevření. Zeptej se ještě třetí otázkou `Nouzový kód? ` – když posádka zadá `NOUZE`, dveře se otevřou **vždycky**, i když tlak nebo kyslík nesedí. Bez kódu posádka jen stiskne Enter a odpověď je prázdná.
+
+Na to se hodí `or`.
+'''
+
+[[bonus.testy]]
+vstupy = ["80", "10", "NOUZE"]
+vystup = '''
+Tlak v komoře (kPa)? 80
+Kyslík ve skafandru (%)? 10
+Nouzový kód? NOUZE
+Otevírám vnější dveře.
+'''
+
+[[bonus.testy]]
+vstupy = ["100", "50", ""]
+vystup = '''
+Tlak v komoře (kPa)? 100
+Kyslík ve skafandru (%)? 50
+Nouzový kód?
+Otevírám vnější dveře.
+'''
+
+[[bonus.testy]]
+vstupy = ["80", "50", ""]
+vystup = '''
+Tlak v komoře (kPa)? 80
+Kyslík ve skafandru (%)? 50
+Nouzový kód?
+Dveře zůstávají zavřené.
+'''
+
+[bonus.pozadavky]
+pouzij = ["or"]

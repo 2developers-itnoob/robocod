@@ -1,0 +1,232 @@
+# Kodex – sbírka pojmů, které hráč postupně odemyká.
+# Každá úloha v uloha.toml v položce `kodex` říká, které pojmy odemkne.
+
+[jmena]
+nazev = "Tvoje jména vs. slova Pythonu"
+vysvetleni = '''
+V každém programu jsou dva druhy slov:
+
+- **Slova Pythonu** (oranžová) – `print`, `if`, `input`… Ta vymysleli autoři Pythonu a musíš je psát přesně takhle.
+- **Tvoje jména** (azurová) – `jmeno_lode`, `hladina_kysliku`… Ta vymýšlíš ty. Python jim nerozumí, jen si pod nimi pamatuje hodnoty. Můžeš je kdykoli přejmenovat.
+
+Dobré jméno říká, **co v něm je**: `zbyvajici_palivo` je lepší než `x`, `cislo` nebo `hodnota`.
+
+Když v kódu uvidíš slovo, kterému nerozumíš, najeď na něj myší – Robocod ti řekne, odkud pochází.
+'''
+priklad = '''
+zbyvajici_palivo = 450
+print(zbyvajici_palivo)
+'''
+
+[print]
+nazev = "print() – výpis"
+vysvetleni = '''
+`print()` vypíše na obrazovku to, co mu dáš do závorky. Každý `print()` píše na nový řádek.
+
+Víc věcí odděluješ čárkou – Python mezi ně sám vloží mezeru.
+'''
+priklad = '''
+print("Motory běží.")
+print("Palivo:", 450, "litrů")
+'''
+
+[text]
+nazev = "Text (str)"
+vysvetleni = '''
+Text se v Pythonu píše do uvozovek: `"Orion"` nebo `'Orion'`. Programátoři mu říkají **string** (typ `str`).
+
+Uvozovky Pythonu říkají: tohle není kód, to je jen text. Bez nich by `Orion` hledal jako jméno.
+'''
+priklad = '''
+print("Tohle je text.")
+'''
+
+[komentar]
+nazev = "Komentář #"
+vysvetleni = '''
+Všechno za znakem `#` až do konce řádku je **komentář** – poznámka pro lidi. Python ho přeskočí.
+
+Komentářem jde také dočasně „vypnout“ řádek kódu bez mazání. V editoru to udělá zkratka **Ctrl+K** (nebo Ctrl+/).
+'''
+priklad = '''
+# Tohle Python přeskočí.
+print("Tohle vypíše.")  # a tohle taky přeskočí
+'''
+
+[promenna]
+nazev = "Proměnná"
+vysvetleni = '''
+Proměnná je **krabička se jménem**. Vlevo od `=` je jméno (vymýšlíš ho ty), vpravo hodnota, která se do krabičky uloží.
+
+Jména piš malými písmeny bez háčků a čárek, slova odděl podtržítkem: `pocet_clenu_posadky`.
+'''
+priklad = '''
+jmeno_lode = "Orion"
+pocet_clenu_posadky = 4
+print(jmeno_lode, pocet_clenu_posadky)
+'''
+
+[prirazeni]
+nazev = "= znamená „ulož do“"
+vysvetleni = '''
+Znak `=` v Pythonu neznamená „rovná se“, ale **„ulož do“**. Čti ho zprava doleva: spočítej pravou stranu a ulož výsledek do jména vlevo.
+
+Proto jde napsat `palivo = palivo - 100`: vezmi, co je v `palivo`, odečti 100 a ulož to zpátky. Zkráceně: `palivo -= 100`.
+'''
+priklad = '''
+vzdalenost_k_zakladne = 1200
+vzdalenost_k_zakladne = vzdalenost_k_zakladne - 300
+print(vzdalenost_k_zakladne)  # 900
+'''
+
+[f_string]
+nazev = "f-string"
+vysvetleni = '''
+Text s písmenem `f` před uvozovkami. Do složených závorek `{}` napíšeš jméno proměnné (nebo výpočet) a Python na to místo vloží hodnotu.
+'''
+priklad = '''
+jmeno_lode = "Orion"
+print(f"Loď {jmeno_lode} je připravena.")
+'''
+
+[pocitani]
+nazev = "Počítání + - * /"
+vysvetleni = '''
+Python počítá jako kalkulačka: `+` sčítání, `-` odčítání, `*` násobení, `/` dělení, `**` mocnina.
+
+Násobení a dělení mají přednost před sčítáním. Pořadí změníš závorkami.
+'''
+priklad = '''
+hmotnost_nakladu = 3 * 250 + 400
+print(hmotnost_nakladu)  # 1150
+'''
+
+[deleni_celociselne]
+nazev = "// a % – celé dělení a zbytek"
+vysvetleni = '''
+- `//` vrátí, kolikrát se číslo **celé** vejde: `900 // 120` je `7`.
+- `%` vrátí **zbytek**, který zbyde: `900 % 120` je `60`.
+'''
+priklad = '''
+print(900 // 120)  # 7
+print(900 % 120)   # 60
+'''
+
+[input]
+nazev = "input() – otázka"
+vysvetleni = '''
+`input()` zobrazí otázku, počká na odpověď a vrátí ji. Odpověď je **vždycky text** – i když je to číslo.
+
+V Robocodu za posádku odpovídá palubní počítač. Při zkoušení píšeš odpovědi do políčka **Odpovědi**.
+'''
+priklad = '''
+jmeno_clena_posadky = input("Jak se jmenuješ? ")
+print(f"Ahoj, {jmeno_clena_posadky}!")
+'''
+
+[prevod_int]
+nazev = "int() – text na číslo"
+vysvetleni = '''
+Text `"3"` a číslo `3` jsou pro Python různé věci. S textem se nepočítá: `"3" + "3"` je `"33"`.
+
+`int()` převede text na celé číslo, `str()` naopak číslo na text.
+'''
+priklad = '''
+pocet_barelu = int(input("Kolik barelů? "))
+print(pocet_barelu * 10)
+'''
+
+[float_round]
+nazev = "float() a round()"
+vysvetleni = '''
+`float()` převede text na **desetinné číslo**. Python píše desetinnou **tečku**: `7.5`.
+
+`round()` zaokrouhlí: `round(7.6)` je `8`, `round(3.14159, 2)` je `3.14`.
+'''
+priklad = '''
+rychlost = float("7.5")
+print(round(rychlost * 3600))
+'''
+
+[if_else]
+nazev = "if / else – podmínka"
+vysvetleni = '''
+`if` provede odsazené řádky, jen když podmínka platí. `else` („jinak“) se provede, když neplatí.
+
+Za podmínkou je vždy **dvojtečka** a řádky pod ní jsou **odsazené** o 4 mezery.
+'''
+priklad = '''
+if hladina_kysliku >= 20:
+    print("Kyslík v pořádku.")
+else:
+    print("Málo kyslíku!")
+'''
+
+[porovnani]
+nazev = "Porovnávání"
+vysvetleni = '''
+- `==` rovná se, `!=` nerovná se
+- `<` menší, `>` větší
+- `<=` menší nebo rovno, `>=` větší nebo rovno
+
+Pozor: jedno `=` ukládá, dvě `==` porovnávají.
+'''
+priklad = '''
+print(20 >= 20)  # True
+print(5 == 7)    # False
+'''
+
+[elif]
+nazev = "elif – další možnost"
+vysvetleni = '''
+`elif` znamená „jinak, pokud“. Python zkouší podmínky shora dolů a provede **jen první**, která platí. Na pořadí proto záleží.
+'''
+priklad = '''
+if tlak_v_komore < 90:
+    print("Podtlak!")
+elif tlak_v_komore > 110:
+    print("Přetlak!")
+else:
+    print("Tlak v normě.")
+'''
+
+[and_or_not]
+nazev = "and, or, not"
+vysvetleni = '''
+- `and` – platí, když platí **obě** části
+- `or` – platí, když platí **aspoň jedna** část
+- `not` – obrátí pravdu na nepravdu
+
+Rozsah jde zapsat i zkráceně: `90 <= tlak_v_komore <= 110`.
+'''
+priklad = '''
+if tlak_v_komore >= 90 and hladina_kysliku >= 20:
+    print("Můžeš ven.")
+'''
+
+[match]
+nazev = "match / case"
+vysvetleni = '''
+Když porovnáváš jednu hodnotu s mnoha možnostmi, je `match` přehlednější než řada `elif`. `case _` znamená „cokoli jiného“.
+'''
+priklad = '''
+match prikaz_posadky:
+    case "otevrit":
+        print("Otevírám.")
+    case _:
+        print("Neznámý příkaz.")
+'''
+
+[metody_textu]
+nazev = "Metody textu"
+vysvetleni = '''
+**Metoda** je funkce, která patří k hodnotě. Píše se za tečku: `prikaz_posadky.lower()`.
+
+- `.lower()` / `.upper()` – malá / velká písmena
+- `.replace("a", "b")` – nahradí kousek textu
+- `.strip()` – odstraní mezery na začátku a na konci
+'''
+priklad = '''
+prikaz_posadky = "  OTEVRIT "
+print(prikaz_posadky.strip().lower())  # otevrit
+'''

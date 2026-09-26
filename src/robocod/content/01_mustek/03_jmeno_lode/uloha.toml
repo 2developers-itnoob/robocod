@@ -1,0 +1,53 @@
+nazev = "Jméno lodi"
+pribeh = '''
+Spojení se Zemí naskočilo! Řídicí středisko chce vědět, jak se loď jmenuje a kolik lidí je na palubě.
+'''
+zadani = '''
+**Proměnná** je krabička se jménem. Na krabičku napíšeš, co v ní je, a dovnitř uložíš hodnotu:
+
+```
+jmeno_lode = "Orion"
+```
+
+Vlevo od `=` je **jméno, které vymýšlíš ty** – proto je azurové. Vpravo je hodnota, která se do krabičky uloží. Jméno piš malými písmeny bez háčků a čárek, slova odděl podtržítkem `_`.
+
+Když pak jméno napíšeš do `print()`, Python vypíše, co v krabičce je. Víc věcí v jednom `print()` odděl čárkou.
+
+**Úkol:** Vytvoř proměnnou `pocet_clenu_posadky` s hodnotou `4` (čísla se píšou bez uvozovek) a vypiš ji:
+
+```vystup
+Jméno lodi: Orion
+Členů posádky: 4
+```
+'''
+napovedy = [
+    "Proměnnou vytvoříš řádkem ve tvaru `jmeno = hodnota`. Číslo 4 nepatří do uvozovek.",
+    "Pro výpis se podívej na řádek s `jmeno_lode` – druhý výpis vypadá stejně, jen s jiným textem a jinou proměnnou.",
+    '''Chybí dva řádky: `pocet_clenu_posadky = 4` a `print("Členů posádky:", pocet_clenu_posadky)`.''',
+]
+kodex = ["promenna"]
+
+[[testy]]
+vystup = '''
+Jméno lodi: Orion
+Členů posádky: 4
+'''
+promenne = { jmeno_lode = "Orion", pocet_clenu_posadky = 4 }
+
+[[testy]]
+nastav = { jmeno_lode = "Vega" }
+vystup = '''
+Jméno lodi: Vega
+Členů posádky: 4
+'''
+
+[pozadavky]
+nesmi_obsahovat_text = ["posádky: 4"]
+
+[bonus]
+prejmenuj = "pocet_clenu_posadky"
+popis = '''
+Jméno `pocet_clenu_posadky` je dlouhé. Přejmenuj ho na jiné, které dává smysl **tobě** – třeba `lidi_na_palube`. Změň ho všude, kde se v kódu vyskytuje, a program musí fungovat dál.
+
+Tak si ověříš, že jména si opravdu vymýšlíš ty a Pythonu je jedno, jak se jmenují.
+'''

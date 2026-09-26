@@ -1,0 +1,78 @@
+nazev = "Rychlost letu"
+pribeh = '''
+Letíme! Senzor ukazuje rychlost v kilometrech za sekundu, ale posádka je zvyklá na kilometry za hodinu. Přepočítej to.
+'''
+zadani = '''
+Desetinná čísla převádí z textu funkce `float()`. Pozor: Python píše desetinnou **tečku**, ne čárku – `7.5`, ne `7,5`.
+
+Hodina má 3600 sekund. Výsledek zaokrouhlíš na celé číslo funkcí `round()`:
+
+```
+round(27000.4)
+```
+
+dá `27000`.
+
+**Úkol:** Zeptej se na rychlost v km/s, převeď ji na km/h a vypiš zaokrouhleně:
+
+```vystup
+Rychlost v km/s? 7.5
+Letíme rychlostí 27000 km/h.
+```
+'''
+napovedy = [
+    '''Nejdřív se zeptej: `input("Rychlost v km/s? ")` a odpověď převeď pomocí `float()`.''',
+    "Rychlost v km/h je rychlost v km/s krát počet sekund v hodině. Celý výpočet pak dej do `round(…)`.",
+    '''`rychlost_v_km_za_sekundu = float(input("Rychlost v km/s? "))` a `rychlost_v_km_za_hodinu = round(rychlost_v_km_za_sekundu * sekund_v_hodine)`''',
+]
+kodex = ["float_round"]
+
+[[testy]]
+vstupy = ["7.5"]
+vystup = '''
+Rychlost v km/s? 7.5
+Letíme rychlostí 27000 km/h.
+'''
+
+[[testy]]
+vstupy = ["11.2"]
+vystup = '''
+Rychlost v km/s? 11.2
+Letíme rychlostí 40320 km/h.
+'''
+
+[[testy]]
+vstupy = ["0.35"]
+vystup = '''
+Rychlost v km/s? 0.35
+Letíme rychlostí 1260 km/h.
+'''
+
+[pozadavky]
+pouzij = ["float", "round"]
+
+[bonus]
+popis = '''
+Posádka píše desetinná čísla po česku s čárkou: `7,5`. Ať program funguje i tak – nahraď čárku tečkou ještě před převodem. Na to má text metodu `.replace(",", ".")`:
+
+```
+odpoved_senzoru.replace(",", ".")
+```
+'''
+
+[[bonus.testy]]
+vstupy = ["7,5"]
+vystup = '''
+Rychlost v km/s? 7,5
+Letíme rychlostí 27000 km/h.
+'''
+
+[[bonus.testy]]
+vstupy = ["11.2"]
+vystup = '''
+Rychlost v km/s? 11.2
+Letíme rychlostí 40320 km/h.
+'''
+
+[bonus.pozadavky]
+pouzij = ["replace"]
